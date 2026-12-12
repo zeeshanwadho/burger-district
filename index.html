@@ -1,0 +1,563 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Burger District — Premium Smash Burgers &amp; Wood-Fired Pizza</title>
+<meta name="description" content="Burger District: premium smash burgers, wood-fired pizza, loaded fries and combo deals. Scroll through the build, order from the favorites, get it ready in minutes.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23FF6B25'/><text x='16' y='24' font-family='Impact,sans-serif' font-size='22' text-anchor='middle' fill='%23080808'>B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* Layout: one continuous scroll story. A sticky stage holds a burger that comes apart as you scroll; the rest is tactile (tilt cards, sliding tabs, seed bursts). */
+:root{
+  --ink:#080808; --char:#111111; --ember:#FF6B25; --cream:#F7F1E8; --wine:#651D26;
+  --line:rgba(247,241,232,.14); --mute:rgba(247,241,232,.62);
+  --disp:'Anton',Impact,'Arial Narrow',sans-serif; --body:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.d{font-family:var(--disp);text-transform:uppercase;font-weight:400;line-height:.92;letter-spacing:.005em;text-wrap:balance;margin:0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--ember);margin:0 0 14px}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transition:color .35s,transform .35s var(--spring)}
+.btn>span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;left:50%;top:100%;width:140%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,0) scale(.4);transition:transform .6s var(--ease),top .6s var(--ease)}
+.btn:hover::before{top:-20%;transform:translate(-50%,0) scale(1.2)}
+.btn:active{transform:scale(.94)}
+.btn.p{background:var(--ember);color:var(--ink)} .btn.p::before{background:var(--cream)}
+.btn.o{box-shadow:inset 0 0 0 1px rgba(247,241,232,.4)} .btn.o::before{background:var(--cream)} .btn.o:hover{color:var(--ink)}
+.btn.k{background:#1b1b1b;width:100%;justify-content:space-between;padding:0 22px} .btn.k::before{background:var(--ember)} .btn.k:hover{color:var(--ink)}
+
+/* ---------- floating pill nav ---------- */
+header{position:fixed;z-index:50;left:0;right:0;top:0;padding-top:calc(env(safe-area-inset-top,0px) + 14px);pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--disp);text-transform:uppercase;font-size:22px;line-height:1;background:rgba(8,8,8,.55);backdrop-filter:blur(14px);padding:8px 16px 8px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ember);color:var(--ink);font-weight:400;transition:transform .6s var(--spring)}
+.logo:hover b{transform:rotate(360deg)}
+.logo em{font-style:normal;color:var(--ember)}
+.pill{position:relative;display:none;padding:6px;border-radius:999px;background:rgba(8,8,8,.55);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.pill .blob{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--ember);opacity:0;transition:transform .5s var(--spring),width .5s var(--spring),opacity .25s}
+.tab{position:relative;z-index:1;display:block;padding:0 20px;height:40px;overflow:hidden;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transition:color .3s}
+.tab span{display:block;position:relative;line-height:40px;transition:transform .5s var(--ease)}
+.tab span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+.tab:hover span,.tab:focus-visible span{transform:translateY(-100%)}
+.tab:hover,.tab:focus-visible{color:var(--ink)}
+.acts{display:flex;align-items:center;gap:8px}
+.ic{position:relative;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(8,8,8,.55);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s,transform .4s var(--spring)}
+.ic:hover{background:var(--ember);color:var(--ink);transform:scale(1.1) rotate(-6deg)}
+.ic:active{transform:scale(.9)}
+.cnt{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--cream);color:var(--ink);font-size:11px;font-weight:800;display:grid;place-items:center;animation:pop .5s var(--spring)}
+.cnt[hidden]{display:none}
+@keyframes pop{from{transform:scale(.3)}to{transform:none}}
+.order{display:none;background:var(--ember);color:var(--ink);min-height:48px}
+.order::before{background:var(--cream)}
+@media(min-width:1000px){.pill{display:flex}.burger{display:none}}
+@media(min-width:640px){.order{display:inline-flex}}
+.mm{position:fixed;inset:0;z-index:60;background:var(--ink);padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .7s var(--ease);pointer-events:none}
+.mm.open{clip-path:circle(150% at calc(100% - 40px) 40px);pointer-events:auto}
+.mm .top{display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.mm nav{flex:1;display:flex;flex-direction:column;justify-content:center}
+.mm nav a{font-family:var(--disp);text-transform:uppercase;font-size:clamp(3.2rem,17vw,6rem);line-height:1.04;transition:transform .4s var(--spring),color .3s}
+.mm nav a:hover,.mm nav a:active{color:var(--ember);transform:translateX(14px) skewX(-6deg)}
+
+/* ---------- scroll story: burger comes apart ---------- */
+.story{position:relative;height:620vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1400px;
+  background:radial-gradient(60% 55% at 50% 52%,rgba(255,107,37,.22),transparent 70%),radial-gradient(45% 45% at 15% 95%,rgba(101,29,38,.8),transparent 70%),var(--ink)}
+.ghost{position:absolute;left:0;top:50%;white-space:nowrap;font-family:var(--disp);text-transform:uppercase;font-size:clamp(12rem,34vw,34rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(247,241,232,.09);transform:translateY(-50%);will-change:transform;pointer-events:none;user-select:none}
+.headline{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:6svh;will-change:transform,opacity;pointer-events:none}
+.headline h1{font-size:clamp(3.2rem,12.4vw,12rem)}
+.headline h1 span{display:block}
+.headline h1 .o{color:var(--ember)}
+.burgerbox{position:absolute;inset:0;pointer-events:none}
+.ly{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform,opacity,filter}
+.ly svg{display:block;width:100%;height:100%;overflow:visible}
+.lead{position:absolute;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding:0 16px;will-change:opacity,transform}
+.lead p{margin:0;max-width:380px;color:rgba(247,241,232,.78);font-size:17px}
+.lead .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hint{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(247,241,232,.55);white-space:nowrap}
+.mouse{width:24px;height:38px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(247,241,232,.45);position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--ember);animation:wheel 1.5s var(--ease) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+.note{position:absolute;top:calc(env(safe-area-inset-top,0px) + 82px);left:max(16px,env(safe-area-inset-left,0px));font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);opacity:.8}
+
+.card-i{position:absolute;z-index:5;width:min(340px,calc(100% - 32px));background:rgba(17,17,17,.82);backdrop-filter:blur(14px);padding:22px 24px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px rgba(0,0,0,.5);opacity:0;transform:translateX(30px);transition:opacity .4s,transform .6s var(--spring),top .7s var(--ease)}
+.card-i.on{opacity:1;transform:none}
+.card-i small{font-family:var(--disp);color:var(--ember);font-size:16px;letter-spacing:.05em}
+.card-i h3{font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:2.3rem;line-height:1;margin:2px 0 8px}
+.card-i p{margin:0;font-size:14px;color:var(--mute)}
+.card-i .bar2{height:3px;margin-top:16px;background:rgba(247,241,232,.12);border-radius:2px;overflow:hidden}
+.card-i .bar2 i{display:block;height:100%;width:0;background:var(--ember)}
+@media(min-width:900px){.card-i{right:max(24px,6vw)}}
+@media(max-width:899px){.card-i{left:50%;margin-left:calc(min(340px,100% - 32px)/-2);bottom:calc(70px + env(safe-area-inset-bottom,0px));padding:16px 20px}.card-i h3{font-size:1.8rem}.card-i p{font-size:13px}}
+.rail{position:absolute;left:max(18px,3vw);top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:6px;z-index:5;opacity:0;transition:opacity .4s}
+.rail.on{opacity:1}
+.rail button{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,241,232,.4);padding:6px 0;transition:color .3s,transform .4s var(--spring)}
+.rail button i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .3s,transform .4s var(--spring)}
+.rail button:hover{color:var(--cream);transform:translateX(6px)}
+.rail button.on{color:var(--ember)} .rail button.on i{background:var(--ember);transform:scale(1.4)}
+@media(min-width:900px){.rail{display:flex}}
+.fin{position:absolute;left:0;right:0;bottom:calc(32px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s var(--spring);pointer-events:none;z-index:6}
+.fin.on{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- marquee ---------- */
+.strip{background:var(--ember);color:var(--ink);overflow:hidden;transform:rotate(-1.6deg);margin:-26px -20px 0;position:relative;z-index:3;padding:14px 0}
+.strip div{display:flex;width:max-content;animation:mq 22s linear infinite;font-family:var(--disp);text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.6rem);white-space:nowrap}
+.strip:hover div{animation-play-state:paused}
+.strip span{padding:0 22px}
+.strip span::after{content:"✦";margin-left:44px;font-size:.7em;vertical-align:.15em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- menu with tabs ---------- */
+.sec{padding-block:clamp(80px,11vw,160px)}
+.head{display:flex;flex-direction:column;gap:28px;margin-bottom:44px}
+.head h2{font-size:clamp(3rem,8.5vw,8rem)}
+.head h2 em{font-style:normal;color:var(--ember)}
+@media(min-width:800px){.head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;max-width:100%}
+.chips::-webkit-scrollbar{display:none}
+.chip{position:relative;flex:none;overflow:hidden;min-height:46px;padding:0 24px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--line);transition:color .3s,transform .4s var(--spring),box-shadow .3s}
+.chip>span{position:relative;z-index:1}
+.chip::before{content:"";position:absolute;inset:0;background:var(--ember);transform:scale(0);border-radius:inherit;transition:transform .5s var(--spring)}
+.chip:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:inset 0 0 0 1px var(--ember)}
+.chip:active{transform:scale(.92)}
+.chip.on{color:var(--ink)} .chip.on::before{transform:scale(1)}
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.it{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;min-width:0;border-radius:24px;background:var(--char);overflow:hidden;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),box-shadow .4s;animation:in .7s var(--spring) both;animation-delay:calc(var(--i)*70ms);box-shadow:inset 0 0 0 1px var(--line)}
+.it:hover{box-shadow:inset 0 0 0 1px rgba(255,107,37,.6),0 30px 70px rgba(255,107,37,.12);transition:transform .08s linear,box-shadow .4s}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+.it::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,107,37,.22),transparent 70%);opacity:0;transition:opacity .4s}
+.it:hover::after{opacity:1}
+.ph{position:relative;aspect-ratio:5/4;display:flex;align-items:flex-end;padding:20px;background:radial-gradient(circle at 25% 15%,var(--wine),#150709 60%,var(--char))}
+.ph .big{font-family:var(--disp);text-transform:uppercase;font-size:clamp(2.4rem,5vw,3.4rem);line-height:.93;color:rgba(247,241,232,.2);transition:transform .8s var(--spring),color .5s}
+.it:hover .big{transform:translateY(-8px) scale(1.06);color:rgba(255,107,37,.6)}
+.tag{position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:var(--ember);color:var(--ink)}
+.tag.sp{background:var(--cream)}
+.cb{display:flex;flex-direction:column;gap:12px;padding:22px;flex:1}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.row h3{font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:1.9rem;line-height:1;margin:0}
+.price{flex:none;padding-top:5px;font-size:14px;font-weight:800;color:var(--ember);font-variant-numeric:tabular-nums}
+.cb p{margin:0;font-size:14px;color:var(--mute)}
+.cb .btn{margin-top:auto}
+
+/* ---------- philosophy ---------- */
+.phil{background:var(--cream);color:var(--ink);overflow:hidden;position:relative}
+.phil h2{font-size:clamp(3.2rem,10vw,9.5rem);margin-bottom:56px}
+.phil h2 em{font-style:normal;color:var(--wine)}
+.pl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(8,8,8,.18)}
+.pl li{position:relative;display:grid;grid-template-columns:3rem 1fr;gap:2px 16px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(8,8,8,.18);overflow:hidden;cursor:default}
+.pl li::before{content:"";position:absolute;inset:0;background:var(--ember);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:0}
+.pl li:hover::before{transform:scaleY(1)}
+.pl li>*{position:relative;z-index:1}
+.pl b{font-family:var(--disp);font-weight:400;color:var(--ember);font-size:20px;grid-row:span 2;transition:color .3s}
+.pl li:hover b{color:var(--ink)}
+.pl strong{font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:clamp(1.8rem,4vw,3rem);line-height:1;transition:transform .5s var(--spring)}
+.pl li:hover strong{transform:translateX(14px)}
+.pl span{font-size:15px;color:rgba(8,8,8,.62)}
+.pl li:hover span{color:var(--ink)}
+@media(min-width:800px){.pl li{grid-template-columns:4rem 24rem 1fr;padding:26px 0}.pl b{grid-row:auto}}
+
+/* ---------- combos ---------- */
+.cmb{background:var(--wine)}
+.cg{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:620px){.cg{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.cg{grid-template-columns:repeat(4,1fr)}}
+.cc{display:flex;flex-direction:column;min-width:0;padding:30px;border-radius:24px;background:var(--ink);transition:transform .5s var(--spring)}
+.cc:hover{transform:translateY(-10px) rotate(-1.2deg)}
+.cc.hi{background:var(--ember);color:var(--ink)}
+.cc .m{display:flex;justify-content:space-between;gap:8px;margin-bottom:22px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.cc h3{font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:2.5rem;line-height:.98;margin:0}
+.cc ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:9px;font-size:14px}
+.cc li::before{content:"+ ";font-weight:800;color:var(--ember)} .cc.hi li::before{color:var(--ink)}
+.cc .ft{margin-top:auto;padding-top:36px}
+.cc .pr{font-family:var(--disp);font-size:2.4rem;margin:0 0 18px;font-variant-numeric:tabular-nums}
+.cc.hi .btn.p{background:var(--ink);color:var(--cream)} .cc.hi .btn.p::before{background:var(--cream)} .cc.hi .btn.p:hover{color:var(--ink)}
+
+/* ---------- contact + footer ---------- */
+.loc{background:var(--char)}
+.lg{display:grid;gap:44px}
+@media(min-width:1000px){.lg{grid-template-columns:1fr 1fr}}
+.loc h2{font-size:clamp(3rem,8vw,7rem);margin-bottom:36px}
+.loc h2 em{font-style:normal;color:var(--ember)}
+.loc dl{display:grid;gap:24px;margin:0 0 36px}
+.loc dt{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,241,232,.5)}
+.loc dd{margin:4px 0 0;font-size:18px}
+.map{min-height:340px;border-radius:24px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:14px;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(247,241,232,.05) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(247,241,232,.05) 47px 48px),#0c0c0c;box-shadow:inset 0 0 0 1px var(--line)}
+.map strong{display:block;font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:2rem;color:var(--cream)}
+.small{font-size:12px;color:rgba(247,241,232,.4);margin:18px 0 0}
+footer{background:var(--ink);padding-top:56px}
+.fg{display:grid;gap:36px;padding-bottom:44px}
+@media(min-width:800px){.fg{grid-template-columns:1.4fr 1fr 1.2fr}}
+footer h4{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--ember);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:var(--mute)}
+footer ul a:hover{color:var(--ember)}
+.nl{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(247,241,232,.22);overflow:hidden}
+.nl input{flex:1;min-width:0;background:none;border:0;color:var(--cream);font:inherit;font-size:14px;padding:0 20px;height:50px}
+.nl input:focus{outline:none}
+.nl:focus-within{box-shadow:inset 0 0 0 1px var(--ember)}
+.nl button{background:var(--ember);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 24px}
+.copy{border-top:1px solid var(--line);padding-block:22px;font-size:12px;color:rgba(247,241,232,.4);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* ---------- cart ---------- */
+.ov{position:fixed;inset:0;z-index:70;background:rgba(8,8,8,.7);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.open{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(100%,440px);display:flex;flex-direction:column;background:var(--char);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateX(105%);transition:transform .6s var(--ease);box-shadow:-30px 0 80px rgba(0,0,0,.6)}
+.dr.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 22px;border-bottom:1px solid var(--line)}
+.dh h2{font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:1.9rem;margin:0}
+.dh h2 em{font-style:normal;color:var(--ember)}
+.items{flex:1;overflow-y:auto;list-style:none;margin:0;padding:0 22px}
+.items li{display:grid;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);animation:in .5s var(--spring) both}
+.items .t{display:flex;justify-content:space-between;gap:12px;font-weight:800}
+.items .q{display:flex;justify-content:space-between;align-items:center}
+.qty{display:flex;align-items:center;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(247,241,232,.22)}
+.qty button{width:38px;height:38px;border-radius:50%;font-size:18px;transition:background .2s}
+.qty button:hover{background:rgba(247,241,232,.12)}
+.qty span{min-width:28px;text-align:center;font-weight:800;font-size:14px}
+.rm{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)} .rm:hover{color:var(--ember)}
+.empty{flex:1;display:grid;place-items:center;text-align:center;padding:32px;color:var(--mute)}
+.sum{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;color:rgba(247,241,232,.7);font-variant-numeric:tabular-nums}
+.sum .tot{font-size:19px;font-weight:800;color:var(--cream);padding-top:6px}
+.sum .msg{margin:0;font-size:12px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;transform:translate(-50%,140px);background:var(--cream);color:var(--ink);font-weight:800;font-size:13px;padding:14px 22px;border-radius:999px;transition:transform .5s var(--spring);white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- sesame burst + cursor ---------- */
+.seed{position:fixed;z-index:200;pointer-events:none;width:9px;height:15px;border-radius:50%;background:#f3d9a4;box-shadow:inset -2px -2px 0 rgba(150,100,40,.5);animation:fly .85s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+.cur{position:fixed;z-index:190;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ember);pointer-events:none;opacity:0;transition:width .3s var(--spring),height .3s var(--spring),margin .3s var(--spring),background .3s,opacity .3s;mix-blend-mode:difference}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,107,37,.35)}
+@media(hover:hover) and (pointer:fine){.cur{opacity:1}}
+.rv{transform:translateY(34px);transition:transform .9s var(--ease)}
+.rv.in{transform:none}
+/* ---------- v2: hamburger morph, food imagery, order-card controls ---------- */
+/* hamburger → X: three clean lines; header and overlay buttons share one coordinate, so the tap target reads as a single morphing control */
+.hb svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease),opacity .3s ease}
+body.mm-open .hb svg path:nth-of-type(1){transform:translateY(5px) rotate(45deg)}
+body.mm-open .hb svg path:nth-of-type(2){opacity:0;transform:scaleX(.2)}
+body.mm-open .hb svg path:nth-of-type(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* closed overlays leave the tab order */
+.mm{visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+.mm.open{visibility:visible;transition:clip-path .7s var(--ease),visibility 0s 0s}
+.dr{visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+.dr.open{visibility:visible;transition:transform .6s var(--ease),visibility 0s 0s}
+
+/* food photography in menu cards */
+.ph .fi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .9s var(--ease);filter:saturate(1.06) contrast(1.02)}
+.it:hover .ph .fi{transform:scale(1.07)}
+.ph .fi.fx{display:none}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,8,8,.68),rgba(8,8,8,0) 56%)}
+.ph .tag{z-index:2}
+.ph .big{position:relative;z-index:2}
+.stt{position:absolute;top:16px;right:16px;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(8,8,8,.72);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(247,241,232,.18);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.stt i{width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);flex:none}
+
+/* order-card controls: quantity + actions */
+.ord{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px}
+.ord .btn.k,.ord .btn.p{width:auto;flex:1;min-height:48px;padding:0 18px}
+.ord .btn.k{justify-content:space-between}
+.ord .btn.p{justify-content:center}
+.qy{flex:none}
+.qy button{width:34px;height:34px;font-size:16px}
+.qy span{min-width:20px;font-size:13px}
+
+/* combo cards: photo header */
+.cc{position:relative;overflow:hidden}
+.cc .cimg{display:block;width:calc(100% + 60px);margin:-30px -30px 18px;aspect-ratio:16/10;object-fit:cover;transition:transform .8s var(--ease);background:radial-gradient(circle at 30% 20%,var(--wine),#150709)}
+.cc:hover .cimg{transform:scale(1.04)}
+.cc .cimg.fx{display:none}
+.cc .ord{padding-top:0}
+
+/* cart line thumbnails */
+.ntl{display:flex;align-items:center;gap:12px;min-width:0}
+.ntl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cthumb{width:46px;height:46px;border-radius:12px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--wine),#150709);box-shadow:inset 0 0 0 1px var(--line)}
+.cthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cthumb img.fx{display:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.strip div,.mouse::after{animation:none!important}}
+</style>
+</head><body>
+<header><div class="wrap bar">
+  <a class="logo" href="#top" aria-label="Burger District home"><b>B</b><span>Burger<em> District</em></span></a>
+  <nav class="pill" id="pill" aria-label="Primary"><i class="blob" id="blob"></i>
+    <a class="tab" href="#top"><span data-t="Home">Home</span></a><a class="tab" href="#menu"><span data-t="Our Menu">Our Menu</span></a><a class="tab" href="#about"><span data-t="About">About</span></a><a class="tab" href="#deals"><span data-t="Deals">Deals</span></a><a class="tab" href="#contact"><span data-t="Contact">Contact</span></a></nav>
+  <div class="acts">
+    <button class="ic" id="cartbtn" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cnt" id="cnt" hidden>0</span></button>
+    <a class="btn order" href="#menu"><span>Order now</span></a>
+    <button class="ic burger hb" id="mmo" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  </div></div></header>
+
+<div class="mm" id="mm" aria-hidden="true">
+  <div class="top wrap"><a class="logo" href="#top"><b>B</b><span>Burger<em> District</em></span></a><button class="ic hb" id="mmc" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button></div>
+  <nav class="wrap"><a href="#top">Home</a><a href="#menu">Our Menu</a><a href="#about">About</a><a href="#deals">Deals</a><a href="#contact">Contact</a></nav>
+  <div class="wrap"><a class="btn p" href="#menu" style="width:100%"><span>Order now</span></a></div>
+</div>
+
+<main id="top">
+<section class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="ghost" id="ghost" aria-hidden="true">Burger District Burger District</div>
+    <div class="headline" id="headline"><h1 class="d" aria-label="Built different. Tastes legendary."><span>Built different.</span><span class="o">Tastes legendary.</span></h1></div>
+    <div class="burgerbox" id="bb"></div>
+    <div class="rail" id="rail" aria-label="Burger layers"></div>
+    <div class="card-i" id="ci" aria-live="polite"><small id="cn"></small><h3 id="ct"></h3><p id="cd"></p><div class="bar2"><i id="cb"></i></div></div>
+    <div class="lead" id="lead"><p>Big flavors. Fresh ingredients. No compromises. Welcome to Burger District.</p><div class="cta"><a class="btn p mag" href="#menu"><span>Explore the menu</span></a><button class="btn o mag" id="take"><span>Take it apart</span></button></div></div>
+    <div class="hint" id="hint"><div class="mouse"></div>Scroll to take it apart</div>
+    <div class="fin" id="fin"><button class="btn p" id="addc"><span>Add District Classic · Rs. 1,150</span></button><a class="btn o" href="#menu"><span>See full menu</span></a></div>
+    <span class="note">Preview · real photography and video replace this illustration</span>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div><span>Smash</span><span>Stack</span><span>Melt</span><span>Repeat</span><span>Smash</span><span>Stack</span><span>Melt</span><span>Repeat</span><span>Smash</span><span>Stack</span><span>Melt</span><span>Repeat</span><span>Smash</span><span>Stack</span><span>Melt</span><span>Repeat</span></div></div>
+
+<section class="sec" id="menu"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Signature collection</p><h2 class="d">The District<br><em>Favorites.</em></h2></div>
+    <div class="chips" id="chips" role="tablist" aria-label="Menu categories"></div></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="sec phil" id="about"><div class="wrap">
+  <p class="eyebrow rv">Our philosophy</p>
+  <h2 class="d rv">We don't do <em>ordinary.</em></h2>
+  <ul class="pl">
+    <li><b>01</b><strong>Fresh ingredients</strong><span>Prepared daily. Nothing sits around waiting for you.</span></li>
+    <li><b>02</b><strong>Quality food</strong><span>Every patty, bun and sauce is chosen on purpose.</span></li>
+    <li><b>03</b><strong>Bold flavors</strong><span>Smoke, heat, crunch, melt. We turn the volume up.</span></li>
+    <li><b>04</b><strong>Passion for burgers</strong><span>Built by people who argue about cheese-to-patty ratios.</span></li>
+    <li><b>05</b><strong>Memorable experiences</strong><span>The kind you talk about after the last bite.</span></li>
+  </ul></div></section>
+
+<section class="sec cmb" id="deals"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow" style="color:rgba(247,241,232,.75)">Special combo deals</p><h2 class="d">Good food.<br><em>Better deals.</em></h2></div></div>
+  <div class="cg" id="cg"></div>
+</div></section>
+
+<section class="sec loc" id="contact"><div class="wrap lg">
+  <div><p class="eyebrow">Locations &amp; contact</p><h2 class="d">Find the <em>district.</em></h2>
+    <dl><div><dt>Address</dt><dd>Demo address, your city, Pakistan</dd></div><div><dt>Phone</dt><dd>+92 300 0000000</dd></div><div><dt>Opening hours</dt><dd>Mon – Thu · 12:00 PM – 12:00 AM<br>Fri – Sun · 12:00 PM – 2:00 AM</dd></div></dl>
+    <a class="btn p mag" href="https://wa.me/923000000000" target="_blank" rel="noopener"><span>Chat on WhatsApp</span></a>
+    <p class="small">Demo details. Replace them in settings before launch.</p></div>
+  <div class="map"><div><strong>Google Map</strong>The live map loads in the full app. Embedded maps are blocked in this preview.</div></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><a class="logo" href="#top"><b>B</b><span>Burger<em> District</em></span></a><p style="color:var(--mute);font-size:14px;max-width:260px;margin:18px 0 0">Not just a burger. It's an experience.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#top">Home</a></li><li><a href="#menu">Our menu</a></li><li><a href="#about">About</a></li><li><a href="#deals">Deals</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Newsletter</h4><p style="color:var(--mute);font-size:14px;margin:0 0 14px">Deals and drops. No spam.</p>
+      <form class="nl" id="nl"><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="you@email.com"><button>Join</button></form>
+      <p id="nlm" role="status" style="font-size:12px;color:var(--mute);margin:10px 0 0"></p></div>
+  </div>
+  <div class="wrap copy"><span>© 2026 Burger District. All rights reserved.</span><span>Frontend preview</span></div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dh"><h2>Your order <em id="dc">(0)</em></h2><button class="ic" id="dx" aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <ul class="items" id="il"></ul>
+  <div class="empty" id="em0"><p>Your cart is empty.<br>Take a burger apart, then add one.</p></div>
+  <div class="sum" id="sm" hidden>
+    <div><span>Subtotal</span><span id="st"></span></div><div><span>Delivery</span><span id="dl"></span></div>
+    <div class="tot"><span>Total</span><span id="tt"></span></div>
+    <p class="msg">Demo rule: delivery Rs. 200, free above Rs. 3,000. Checkout is built in the full app.</p>
+    <button class="btn p" id="ck" style="width:100%"><span>Checkout</span></button>
+  </div>
+</aside>
+<div class="toast" id="ts" role="status"></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fmt=function(n){return "Rs. "+n.toLocaleString("en-PK")};
+
+/* ---------- burger layers (side-view illustration, 460 units wide) ---------- */
+var seeds="";[[110,50,-20],[170,32,10],[235,24,0],[300,34,-8],[355,54,25],[140,85,15],[205,66,-12],[270,70,18],[330,88,-22],[240,105,8],[95,100,-30],[375,98,30]].forEach(function(s){seeds+='<ellipse cx="'+s[0]+'" cy="'+s[1]+'" rx="9" ry="5" fill="#F6E3B4" transform="rotate('+s[2]+' '+s[0]+' '+s[1]+')"/>'});
+var G=function(id,a,b){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'};
+var LY=[
+ {h:150,y:-123,f:-1.9,x:-1,r:-7,n:"Toasted brioche",d:"Butter-toasted until golden, with a soft crumb and a sesame top.",
+  s:'<svg viewBox="0 0 460 150"><defs>'+G("gb","#F3B055","#C06A1B")+'</defs><path d="M28 138C28 44 126 8 230 8s202 36 202 130q0 11-12 11H40q-12 0-12-11z" fill="url(#gb)"/><path d="M70 70C90 36 150 20 210 18" stroke="rgba(255,255,255,.35)" stroke-width="9" stroke-linecap="round" fill="none"/>'+seeds+'</svg>'},
+ {h:70,y:-35,f:-1.1,x:1,r:6,n:"Crisp lettuce",d:"Cold, green and loud. It keeps every bite fresh against the heat.",
+  s:'<svg viewBox="0 0 460 70"><defs>'+G("gl","#86CC4C","#3C8A2A")+'</defs><path d="M6 28Q38 0 70 26T134 26 198 26 262 26 326 26 390 26 454 28Q462 52 436 54T372 58 308 54 244 58 180 54 116 58 52 54Q2 56 6 28z" fill="url(#gl)"/><path d="M40 30q20 14 40 0M150 30q20 14 40 0M270 30q20 14 40 0M380 30q20 14 40 0" stroke="rgba(20,70,10,.45)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'},
+ {h:50,y:5,f:-.35,x:-1,r:-5,n:"Vine tomato",d:"One thick slice. A little acidity to cut through the richness.",
+  s:'<svg viewBox="0 0 460 50"><defs>'+G("gt","#EE4B36","#A91F17")+'</defs><rect x="22" y="6" width="416" height="38" rx="19" fill="url(#gt)"/><rect x="40" y="12" width="380" height="9" rx="4.5" fill="rgba(255,255,255,.22)"/><g fill="#FFC2A8"><ellipse cx="110" cy="30" rx="6" ry="3.5"/><ellipse cx="190" cy="32" rx="6" ry="3.5"/><ellipse cx="270" cy="30" rx="6" ry="3.5"/><ellipse cx="350" cy="32" rx="6" ry="3.5"/></g></svg>'},
+ {h:70,y:51,f:.4,x:1,r:5,n:"Aged cheddar",d:"Melted to the very edge of the patty and then some.",
+  s:'<svg viewBox="0 0 460 70"><defs>'+G("gc","#FFC23A","#FF9A00")+'</defs><path d="M16 10H444V30q0 6-8 6H408L400 62q-4 8-12 0L380 36H128l-8 18q-4 7-11 0L102 36H24q-8 0-8-6z" fill="url(#gc)"/><rect x="34" y="16" width="392" height="6" rx="3" fill="rgba(255,255,255,.4)"/></svg>'},
+ {h:80,y:108,f:1.15,x:-1,r:-4,n:"Smashed patty",d:"Seared hard on a flat top for a dark, crunchy edge and a juicy middle.",
+  s:'<svg viewBox="0 0 460 80"><defs>'+G("gp","#6B3320","#2A120A")+'</defs><rect x="12" y="6" width="436" height="68" rx="34" fill="url(#gp)"/><g stroke="rgba(255,190,120,.22)" stroke-width="6" stroke-linecap="round"><path d="M80 24l30 36M150 22l30 38M220 22l30 38M290 22l30 38M360 24l30 36"/></g><rect x="40" y="12" width="380" height="8" rx="4" fill="rgba(255,255,255,.12)"/></svg>'},
+ {h:62,y:167,f:1.9,x:1,r:6,n:"Bottom bun",d:"Soaks up the sauce and never gives up. The base of the whole build.",
+  s:'<svg viewBox="0 0 460 62"><defs>'+G("gu","#E9953A","#B2601A")+'</defs><path d="M28 0H432V12C432 46 412 58 380 58H80C48 58 28 46 28 12z" fill="url(#gu)"/><rect x="46" y="8" width="368" height="6" rx="3" fill="rgba(255,255,255,.22)"/></svg>'}
+];
+var bb=$("bb"),els=[];
+LY.forEach(function(l,i){var d=document.createElement("div");d.className="ly";d.style.width="460px";d.style.height=l.h+"px";d.style.marginLeft="-230px";d.style.marginTop=(-l.h/2)+"px";d.style.zIndex=20-i;d.innerHTML=l.s;bb.appendChild(d);els.push(d)});
+var rail=$("rail");
+LY.forEach(function(l,i){var b=document.createElement("button");b.innerHTML="<i></i>"+l.n;b.onclick=function(){goLayer(i)};rail.appendChild(b)});
+var railB=rail.children;
+
+/* ---------- scroll-driven engine ---------- */
+var story=$("story"),stage=$("stage"),ghost=$("ghost"),head=$("headline"),lead=$("lead"),hint=$("hint"),ci=$("ci"),fin=$("fin");
+var target=0,cur=0,mx=0,my=0,tmx=0,tmy=0,W=0,H=0,u=1,last=-2;
+function size(){W=stage.clientWidth;H=stage.clientHeight;u=Math.min(W*.74/460,H*.84/760,1.1)}
+function readScroll(){var r=story.getBoundingClientRect(),range=story.offsetHeight-innerHeight;target=clamp(-r.top/range,0,1)}
+var A0=.2,A1=.93; // active window for layer labels
+function frame(t){
+  cur+=(target-cur)*(RM?1:.085);mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+  var p=cur,e=ease(clamp((p-.05)/.5,0,1));
+  var idle=RM?0:1;
+  els.forEach(function(el,i){
+    var l=LY[i];
+    var bob=Math.sin(t/800+i*.8)*idle*(4*(1-e)+2.5);
+    var y=(l.y+l.f*95*e)*u+bob*u;
+    var x=(l.x*e*70+mx*(8+i*5))*u;
+    var rz=l.r*e+mx*2*(1-e*.5);
+    var rx=e*14+my*5;
+    var sc=u;
+    el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) scale("+sc.toFixed(3)+") perspective(1100px) rotateX("+rx.toFixed(1)+"deg) rotateZ("+rz.toFixed(1)+"deg)";
+  });
+  // active layer
+  var act=-1;if(p>A0&&p<=1)act=clamp(Math.floor((p-A0)/(A1-A0)*6),0,5);
+  if(act!==last){
+    last=act;
+    els.forEach(function(el,i){el.style.opacity=act<0||i===act?1:.28;el.style.filter=i===act?"drop-shadow(0 0 26px rgba(255,107,37,.75))":"none"});
+    for(var i=0;i<railB.length;i++)railB[i].classList.toggle("on",i===act);
+    if(act>=0){var l=LY[act];$("cn").textContent="0"+(act+1)+" / 06";$("ct").textContent=l.n;$("cd").textContent=l.d;ci.classList.add("on")}else ci.classList.remove("on");
+  }
+  if(act>=0){
+    $("cb").style.width=(((p-A0)/(A1-A0)*6)%1*100).toFixed(0)+"%";
+    if(W>=900){var cy=H/2+(LY[act].y+LY[act].f*95*e)*u;ci.style.top=clamp(cy-60,90,H-220)+"px"}
+  }
+  rail.classList.toggle("on",p>.08);
+  head.style.opacity=clamp(1-p/.09,0,1);head.style.transform="translateY("+(-p*260)+"px) scale("+(1+p*.3)+")";
+  lead.style.opacity=clamp(1-p/.06,0,1);lead.style.transform="translateY("+(p*60)+"px)";lead.style.pointerEvents=p>.06?"none":"auto";
+  hint.style.opacity=clamp(1-p/.04,0,1);
+  ghost.style.transform="translate3d("+(-p*58)+"%,-50%,0)";
+  fin.classList.toggle("on",p>.955);
+  requestAnimationFrame(frame);
+}
+function goLayer(i){var range=story.offsetHeight-innerHeight,pp=A0+((i+.5)/6)*(A1-A0);window.scrollTo({top:story.offsetTop+pp*range,behavior:"smooth"})}
+$("take").onclick=function(){goLayer(0)};
+addEventListener("scroll",readScroll,{passive:true});addEventListener("resize",function(){size();readScroll()});
+stage.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;tmx=(e.clientX/W-.5)*2;tmy=(e.clientY/H-.5)*2});
+size();readScroll();cur=target;requestAnimationFrame(frame);
+
+/* ---------- nav pill: sliding blob ---------- */
+var pill=$("pill"),blob=$("blob");
+function moveBlob(a){blob.style.opacity=1;blob.style.width=a.offsetWidth+"px";blob.style.transform="translateX("+(a.offsetLeft)+"px)"}
+pill.querySelectorAll(".tab").forEach(function(a){a.addEventListener("mouseenter",function(){moveBlob(a)});a.addEventListener("focus",function(){moveBlob(a)});a.addEventListener("click",function(){moveBlob(a)})});
+pill.addEventListener("mouseleave",function(){blob.style.opacity=0});
+
+/* ---------- menu with category tabs ---------- */
+var P=[["District Classic","Smashed beef patty, aged cheddar, pickles, house sauce, toasted brioche.",1150,"burgers","Bestseller","assets/district-classic.jpg","Ready in 12 min"],
+["Double Trouble","Two smashed patties, double cheese, caramelised onions, district sauce.",1590,"burgers","Bestseller","assets/double-trouble.jpg","Ready in 14 min"],
+["Smoky BBQ Beast","Beef patty, smoked BBQ glaze, crispy onion rings, cheddar, jalapeño mayo.",1490,"burgers","","assets/smoky-bbq-beast.jpg","Ready in 14 min"],
+["Crispy Inferno","Buttermilk fried chicken, fiery chilli glaze, slaw, pickled jalapeños.",1290,"chicken","Spicy","assets/crispy-inferno.jpg","Ready in 14 min"],
+["Classic Chicken Burger","Crispy fillet, lettuce, mayo, toasted bun.",990,"chicken","","assets/classic-chicken.jpg","Ready in 12 min"],
+["Loaded Cheese Fries","Golden fries, molten cheese sauce, crispy chicken bits, spring onion.",890,"fries","Bestseller","assets/loaded-cheese-fries.jpg","Ready in 6 min"],
+["Peri Peri Fries","Skin-on fries dusted with peri peri seasoning.",490,"fries","Spicy","assets/peri-peri-fries.jpg","Ready in 6 min"],
+["District Special Pizza","Wood-fired base, mozzarella, smoked chicken, peppers, signature drizzle.",1890,"pizza","","assets/district-pizza.jpg","Ready in 15 min"],
+["Pepperoni Pizza","Mozzarella, pepperoni, tomato sauce.",1690,"pizza","","assets/pepperoni-pizza.jpg","Ready in 15 min"],
+["District Cola","Ice-cold signature cola over crushed ice with a wedge of lime.",350,"drinks","","assets/drink-district-cola.jpg","Ready in 2 min"],
+["Fresh Lime Soda","Fresh lime, mint and soda water — sharp, cold and loud.",390,"drinks","New","assets/drink-lime-soda.jpg","Ready in 2 min"]];
+var CATS=[["all","All items"],["burgers","Burgers"],["chicken","Chicken"],["pizza","Pizza"],["fries","Fries"],["drinks","Drinks"]];
+var catNow="all";
+$("chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c[0]==="all"?' on':'')+'" role="tab" aria-selected="'+(c[0]==="all")+'" data-cat="'+c[0]+'"><span>'+c[1]+'</span></button>'}).join("");
+function drawGrid(){
+  var list=P.filter(function(p){return catNow==="all"||p[3]===catNow});
+  $("grid").innerHTML=list.map(function(p,i){
+    var idx=P.indexOf(p),tag=p[4]?'<span class="tag'+(p[4]==="Spicy"?' sp':'')+'">'+p[4]+'</span>':'';
+    return '<article class="it" style="--i:'+i+'"><div class="ph"><img class="fi" src="'+p[5]+'" alt="'+p[0]+'" loading="lazy" decoding="async" width="1000" height="800" onerror="this.classList.add(\'fx\')">'+tag+'<span class="stt"><i></i>'+p[6]+'</span><span class="big">'+p[0]+'</span></div><div class="cb"><div class="row"><h3>'+p[0]+'</h3><span class="price">'+fmt(p[2])+'</span></div><p>'+p[1]+'</p><div class="ord"><div class="qty qy"><button type="button" data-qm aria-label="Decrease quantity">−</button><span data-qn>1</span><button type="button" data-qa aria-label="Increase quantity">+</button></div><button class="btn k" data-p="'+idx+'"><span>Add to cart</span><span>+</span></button></div></div></article>';
+  }).join("");
+}
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;catNow=b.dataset.cat;document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===b);c.setAttribute("aria-selected",c===b)});drawGrid()});
+drawGrid();
+// 3D tilt + spotlight (mouse/pen only; touch gets a press-in effect through :active on buttons)
+$("grid").addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch")return;var c=e.target.closest(".it");if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty("--ry",((x-.5)*12).toFixed(2)+"deg");c.style.setProperty("--rx",((.5-y)*10).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100)+"%");c.style.setProperty("--my",(y*100)+"%")});
+$("grid").addEventListener("pointerout",function(e){var c=e.target.closest(".it");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+
+/* ---------- combos ---------- */
+var C=[["Solo Craving Box","Feeds 1",["1 District Classic","Regular fries","1 drink"],1590,0,"assets/combo-solo.jpg","Ready in 18 min"],
+["Double Feast","Feeds 2",["2 burgers of your choice","Loaded fries to share","2 drinks"],3290,1,"assets/combo-double-feast.jpg","Ready in 22 min"],
+["Friends Forever","Feeds 3–4",["3 burgers","8 wings","2 fries","3 drinks"],5490,0,"assets/combo-friends.jpg","Ready in 25 min"],
+["Family District Box","Feeds 5–6",["1 large pizza","4 burgers","12 wings","Large fries","4 drinks"],8990,0,"assets/combo-family.jpg","Ready in 28 min"]];
+var IMGS={};P.forEach(function(p){IMGS[p[0]]=p[5]});C.forEach(function(c){IMGS[c[0]]=c[5]});
+$("cg").innerHTML=C.map(function(c,i){return '<article class="cc'+(c[4]?' hi':'')+'"><img class="cimg" src="'+c[5]+'" alt="'+c[0]+'" loading="lazy" decoding="async" width="1000" height="625" onerror="this.classList.add(\'fx\')"><span class="stt"><i></i>'+c[6]+'</span><div class="m"><span>'+c[1]+'</span>'+(c[4]?'<span>Most picked</span>':'')+'</div><h3>'+c[0]+'</h3><ul>'+c[2].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><div class="ft"><p class="pr">'+fmt(c[3])+'</p><div class="ord"><div class="qty qy"><button type="button" data-qm aria-label="Decrease quantity">−</button><span data-qn>1</span><button type="button" data-qa aria-label="Increase quantity">+</button></div><button class="btn p" data-c="'+i+'"><span>Add to cart</span></button></div></div></article>'}).join("");
+
+/* ---------- cart ---------- */
+var cart=[];try{cart=JSON.parse(localStorage.getItem("bd_prev2")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("bd_prev2",JSON.stringify(cart))}catch(e){}}
+function add(n,p,q){q=q||1;var l=cart.filter(function(x){return x.n===n})[0];if(l)l.q=Math.min(50,l.q+q);else cart.push({n:n,p:p,q:Math.min(50,q)});save();render();toast((q>1?q+"× ":"")+n+" added");setTimeout(function(){openCart(true)},350)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-p],[data-c]");if(!b)return;
+  var card=b.closest(".it")||b.closest(".cc"),qs=card&&card.querySelector("[data-qn]"),q=qs?+qs.textContent:1;
+  if(b.dataset.p!==undefined){var p=P[+b.dataset.p];add(p[0],p[2],q)}else{var c=C[+b.dataset.c];add(c[0],c[3],q)}
+  if(qs)qs.textContent="1"});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-qa],[data-qm]");if(!t)return;
+  var s=t.closest(".qy").querySelector("[data-qn]"),v=+s.textContent;s.textContent=clamp(v+(t.hasAttribute("data-qa")?1:-1),1,20)});
+$("addc").onclick=function(){add("District Classic",1150)};
+function render(){
+  var n=cart.reduce(function(a,l){return a+l.q},0),sub=cart.reduce(function(a,l){return a+l.q*l.p},0),dl=cart.length===0||sub>=3000?0:200;
+  var cn=$("cnt");cn.hidden=n===0;cn.textContent=n;cn.style.animation="none";void cn.offsetWidth;cn.style.animation="";
+  $("dc").textContent="("+n+")";$("em0").hidden=cart.length>0;$("sm").hidden=cart.length===0;
+  $("il").innerHTML=cart.map(function(l,i){var im=IMGS[l.n]?'<img src="'+IMGS[l.n]+'" alt="" loading="lazy" decoding="async" onerror="this.classList.add(\'fx\')">':'';return '<li><div class="t"><span class="ntl"><span class="cthumb">'+im+'</span><span>'+l.n+'</span></span><span style="color:var(--ember)">'+fmt(l.q*l.p)+'</span></div><div class="q"><div class="qty"><button data-d="'+i+'" aria-label="Decrease">−</button><span>'+l.q+'</span><button data-u="'+i+'" aria-label="Increase">+</button></div><button class="rm" data-r="'+i+'">Remove</button></div></li>'}).join("");
+  $("st").textContent=fmt(sub);$("dl").textContent=dl?fmt(dl):"Free";$("tt").textContent=fmt(sub+dl);
+}
+$("il").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.u!==undefined)cart[+t.dataset.u].q=Math.min(50,cart[+t.dataset.u].q+1);
+  if(t.dataset.d!==undefined){var i=+t.dataset.d;cart[i].q--;if(cart[i].q<=0)cart.splice(i,1)}
+  if(t.dataset.r!==undefined)cart.splice(+t.dataset.r,1);save();render()});
+function openCart(o){$("dr").classList.toggle("open",o);$("ov").classList.toggle("open",o);$("dr").setAttribute("aria-hidden",!o)}
+$("cartbtn").onclick=function(){openCart(true)};$("dx").onclick=$("ov").onclick=function(){openCart(false)};
+$("ck").onclick=function(){toast("Checkout is built in the full app")};
+var tt;function toast(m){var t=$("ts");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1900)}
+$("mmo").onclick=function(){$("mm").classList.add("open");$("mm").setAttribute("aria-hidden","false");document.body.classList.add("mm-open");$("mmo").setAttribute("aria-expanded","true")};
+function closeMM(){$("mm").classList.remove("open");$("mm").setAttribute("aria-hidden","true");document.body.classList.remove("mm-open");$("mmo").setAttribute("aria-expanded","false")}
+$("mmc").onclick=closeMM;document.querySelectorAll(".mm nav a,.mm .btn").forEach(function(a){a.addEventListener("click",closeMM)});
+addEventListener("keydown",function(e){if(e.key==="Escape"){openCart(false);closeMM()}});
+$("nl").addEventListener("submit",function(e){e.preventDefault();$("nlm").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("em").value)?"Preview only: subscriptions work once the backend is connected.":"Enter a valid email address."});
+
+/* ---------- sesame-seed burst on tap/click ---------- */
+function burst(x,y){
+  if(RM)return;
+  for(var i=0;i<12;i++){var s=document.createElement("i");s.className="seed";var a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+    s.style.left=x-4+"px";s.style.top=y-7+"px";s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",(Math.sin(a)*d-20)+"px");s.style.setProperty("--rot",(Math.random()*540-270)+"deg");
+    document.body.appendChild(s);setTimeout(function(n){n.remove()},900,s)}
+}
+document.addEventListener("pointerdown",function(e){if(e.target.closest(".btn,.tab,.chip,.ic,.rail button,.qty button"))burst(e.clientX,e.clientY)});
+
+/* ---------- magnetic buttons + cursor ring ---------- */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM){
+  var cu=$("cur"),cx=0,cy=0,tx=0,ty=0;
+  addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY});
+  (function lp(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cu.style.transform="translate("+cx+"px,"+cy+"px)";requestAnimationFrame(lp)})();
+  document.addEventListener("pointerover",function(e){cu.classList.toggle("big",!!e.target.closest("a,button,.it"))});
+  document.querySelectorAll(".mag").forEach(function(b){
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.25)+"px,"+((e.clientY-r.top-r.height/2)*.35)+"px)"});
+    b.addEventListener("pointerleave",function(){b.style.transform=""})});
+}
+
+/* ---------- reveal on scroll (content stays visible; only slides) ---------- */
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)})}
+else document.querySelectorAll(".rv").forEach(function(n){n.classList.add("in")});
+render();
+})();
+</script>
+
+</body></html>
